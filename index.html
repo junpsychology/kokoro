@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>恋愛撤退判断診断 ― 損切りシミュレーター｜JUNの取調室</title>
+<meta name="description" content="あなたの恋愛、続ける価値があるか。埋没費用と人生破滅率を数値で突きつける、冷徹な撤退判断ツール。">
+<meta property="og:title" content="恋愛撤退判断診断 ― 損切りシミュレーター｜JUNの取調室">
+<meta property="og:description" content="「まだ好き」は理由にならない。あなたの恋愛負債額と人生破滅率、算出します。">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="恋愛撤退判断診断 ― JUNの取調室">
+<meta name="twitter:description" content="あなたの恋愛、続ける価値があるか。埋没費用と人生破滅率を数字で突きつける。">
+<meta name="theme-color" content="#000000">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Noto+Sans+JP:wght@400;700;900&display=swap');
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --black:#000;--surface:#0a0a0a;--border:#2a2a2a;
+  --red:#FF0000;--red-dark:#CC0000;--red-deep:#8B0000;
+  --white:#FFF;--white-off:#F0F0F0;--gray-ui:#666;
+  --font-serif:'Noto Serif JP','Yu Mincho','Hiragino Mincho ProN',serif;
+  --font-sans:'Noto Sans JP',sans-serif;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font-serif);background:var(--black);color:var(--white);min-height:100vh;min-height:100dvh;line-height:2;overflow-x:hidden;letter-spacing:.04em;-webkit-font-smoothing:antialiased}
+
+body::before{content:'';position:fixed;top:-50%;left:-50%;width:200%;height:200%;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.12'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:1}
+body::after{content:'';position:fixed;top:0;left:0;right:0;bottom:0;
+  background:radial-gradient(ellipse at 50% 30%,transparent 20%,rgba(0,0,0,.6) 80%);
+  pointer-events:none;z-index:2}
+
+.container{max-width:640px;margin:0 auto;padding:16px;position:relative;z-index:10}
+
+/* ===== DISCLAIMER BAR ===== */
+.disclaimer-bar{background:var(--surface);border:1px solid var(--border);padding:14px 16px;margin-bottom:0;font-family:var(--font-sans);font-size:11px;color:var(--gray-ui);line-height:1.9;letter-spacing:.02em}
+.disclaimer-bar strong{color:var(--white-off)}
+
+/* ===== HERO ===== */
+.hero{text-align:center;padding:44px 12px 40px;position:relative}
+.hero::after{content:'';position:absolute;bottom:0;left:5%;right:5%;height:1px;background:var(--red-deep)}
+.hero-badge{display:inline-block;font-family:var(--font-sans);font-size:11px;letter-spacing:5px;color:var(--red);border:1px solid var(--red-deep);padding:6px 20px;margin-bottom:24px;text-transform:uppercase}
+.hero h1{font-size:clamp(28px,8vw,46px);font-weight:900;line-height:1.4;margin-bottom:6px;letter-spacing:.1em;color:var(--white)}
+.hero-author{font-family:var(--font-sans);font-size:12px;color:var(--gray-ui);letter-spacing:3px;margin-bottom:20px}
+.hero-sub{font-size:clamp(16px,4.2vw,20px);color:var(--red);font-weight:700;max-width:500px;margin:0 auto 32px;line-height:2;letter-spacing:.06em}
+
+.hero-quote{background:var(--red-deep);color:var(--white);font-size:clamp(14px,3.6vw,16px);font-style:normal;font-weight:700;padding:24px 20px;text-align:left;max-width:520px;margin:0 auto;line-height:2.2;letter-spacing:.04em;border-left:4px solid var(--red);position:relative}
+.hero-quote::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.08'/%3E%3C/svg%3E");
+  pointer-events:none}
+
+.profile-card{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--red);padding:20px;margin:28px auto 0;max-width:520px;text-align:left}
+.profile-card h3{font-family:var(--font-sans);font-size:12px;color:var(--red);letter-spacing:3px;margin-bottom:10px;text-transform:uppercase}
+.profile-card p{font-size:13px;color:var(--white-off);line-height:2;margin-bottom:4px}
+.profile-card .caution{font-size:11px;color:var(--gray-ui);margin-top:10px;padding-top:10px;border-top:1px solid var(--border);line-height:1.8}
+
+.btn-start-wrap{padding:28px 0 0}
+.btn-start{display:block;width:100%;padding:22px 20px;font-size:clamp(17px,4.5vw,20px);font-weight:900;font-family:var(--font-serif);letter-spacing:.15em;background:var(--red);color:var(--white);border:none;border-radius:0;cursor:pointer;transition:background .2s;text-shadow:0 1px 4px rgba(0,0,0,.5);box-shadow:0 0 40px rgba(255,0,0,.25);-webkit-tap-highlight-color:transparent}
+.btn-start:active{background:var(--red-dark);transform:scale(.98)}
+
+/* ===== NO RETURN NOTICE ===== */
+.no-return-notice{text-align:center;font-family:var(--font-serif);font-size:clamp(13px,3.5vw,15px);color:var(--white);letter-spacing:.1em;margin-top:20px;font-weight:400;line-height:2;text-shadow:0 0 20px rgba(255,255,255,.15),0 0 60px rgba(255,255,255,.05);opacity:.85}
+
+/* ===== SECTIONS ===== */
+.section{display:none;animation:fadeIn .6s ease}
+.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+.progress-bar{width:100%;height:3px;background:var(--border);margin:36px 0 16px;overflow:hidden}
+.progress-fill{height:100%;background:var(--red);transition:width .5s ease}
+.step-indicator{text-align:center;font-family:var(--font-sans);font-size:11px;color:var(--gray-ui);letter-spacing:4px;margin-bottom:32px;text-transform:uppercase}
+
+/* ===== FORM ===== */
+.form-group{margin-bottom:32px}
+.form-label{display:block;font-size:clamp(15px,4vw,17px);font-weight:700;margin-bottom:10px;color:var(--white);letter-spacing:.05em}
+.form-hint{font-family:var(--font-sans);font-size:12px;color:var(--gray-ui);margin-bottom:10px}
+.form-input{width:100%;padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:0;color:var(--white);font-size:18px;font-family:var(--font-serif);letter-spacing:.08em;transition:border-color .3s;-webkit-appearance:none}
+.form-input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 2px rgba(255,0,0,.3)}
+.form-input::placeholder{color:#444}
+.input-unit{display:flex;align-items:center;gap:12px}
+.input-unit .form-input{flex:1}
+.input-unit span{font-size:15px;color:var(--white-off);white-space:nowrap;letter-spacing:.06em}
+
+/* ===== QUESTION CARDS ===== */
+.question-card{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--red);padding:28px 20px;margin-bottom:20px;position:relative}
+.question-number{font-family:var(--font-sans);font-size:11px;letter-spacing:4px;color:var(--red);margin-bottom:14px;text-transform:uppercase;font-weight:700}
+.question-text{font-size:clamp(15px,4vw,17px);font-weight:700;margin-bottom:22px;line-height:2;letter-spacing:.04em;color:var(--white)}
+.option-group{display:flex;flex-direction:column;gap:8px}
+.option-btn{display:block;width:100%;padding:16px 18px;background:transparent;border:1px solid var(--border);border-radius:0;color:var(--white-off);font-size:clamp(14px,3.6vw,16px);font-family:var(--font-serif);letter-spacing:.06em;cursor:pointer;text-align:center;transition:all .2s;line-height:1.8;-webkit-tap-highlight-color:transparent}
+.option-btn:active{transform:scale(.97)}
+.option-btn:hover{border-color:var(--red);background:rgba(255,0,0,.06)}
+.option-btn.selected{border-color:var(--red);color:var(--white);background:rgba(255,0,0,.12);box-shadow:inset 4px 0 0 var(--red);font-weight:700}
+.question-card.answered{border-left-color:var(--white-off)}
+
+/* ===== NAV (forward only) ===== */
+.nav-buttons{display:flex;justify-content:center;margin-top:36px;padding-top:20px;border-top:1px solid var(--border)}
+.nav-btn{padding:18px 32px;font-size:15px;font-weight:900;font-family:var(--font-serif);letter-spacing:.12em;border-radius:0;cursor:pointer;transition:all .2s;-webkit-tap-highlight-color:transparent}
+.nav-next{background:var(--red);border:none;color:var(--white);width:100%;text-shadow:0 1px 2px rgba(0,0,0,.4);box-shadow:0 0 24px rgba(255,0,0,.2)}
+.nav-next:active{background:var(--red-dark);transform:scale(.98)}
+.nav-next:disabled{opacity:.15;cursor:not-allowed;transform:none}
+
+/* ===== BLACKOUT ===== */
+.blackout-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:var(--black);z-index:99999;display:flex;align-items:center;justify-content:center;padding:28px;opacity:0;pointer-events:none;transition:opacity .8s ease}
+.blackout-overlay.active{opacity:1;pointer-events:auto}
+.blackout-message{max-width:520px;text-align:center;font-size:clamp(16px,4.5vw,20px);font-weight:700;line-height:2.4;letter-spacing:.06em;color:var(--white);opacity:0;transition:opacity 1s ease .5s}
+.blackout-overlay.active .blackout-message{opacity:1}
+
+/* ===== RESULT ===== */
+.result-container{text-align:center;padding:40px 0}
+
+/* ① JUDGMENT WORD — 特大・振動 */
+.judgment-word-box{margin-bottom:32px;padding:20px 10px;position:relative}
+.judgment-word{font-size:clamp(36px,11vw,64px);font-weight:900;letter-spacing:.12em;line-height:1.3}
+
+@keyframes violent-shake{
+  0%{transform:translate(0,0) rotate(0deg)}
+  10%{transform:translate(-4px,-2px) rotate(-1deg)}
+  20%{transform:translate(4px,2px) rotate(1deg)}
+  30%{transform:translate(-3px,3px) rotate(-0.5deg)}
+  40%{transform:translate(3px,-3px) rotate(0.5deg)}
+  50%{transform:translate(-2px,2px) rotate(-1deg)}
+  60%{transform:translate(4px,-1px) rotate(1deg)}
+  70%{transform:translate(-4px,1px) rotate(-0.5deg)}
+  80%{transform:translate(2px,-4px) rotate(0.5deg)}
+  90%{transform:translate(-2px,3px) rotate(-1deg)}
+  100%{transform:translate(0,0) rotate(0deg)}
+}
+.judgment-shake{animation:violent-shake .3s ease-in-out infinite}
+.judgment-cut{color:#FF0000;text-shadow:0 0 30px rgba(255,0,0,.8),0 0 80px rgba(255,0,0,.4),0 4px 12px rgba(0,0,0,.9)}
+.judgment-watch{color:#FFFF00;text-shadow:0 0 30px rgba(255,255,0,.8),0 0 80px rgba(255,255,0,.4),0 4px 12px rgba(0,0,0,.9)}
+.judgment-hold{color:#B0E0E6;text-shadow:0 0 30px rgba(176,224,230,.6),0 0 60px rgba(176,224,230,.3),0 4px 12px rgba(0,0,0,.9)}
+.judgment-sub{font-family:var(--font-sans);font-size:12px;letter-spacing:4px;margin-top:10px;text-transform:uppercase}
+.judgment-sub-cut{color:#FF0000}
+.judgment-sub-watch{color:#FFFF00}
+.judgment-sub-hold{color:#B0E0E6}
+
+/* ② RUIN RATE — 巨大・警告色 */
+.ruin-rate-box{background:var(--surface);border:2px solid var(--border);padding:32px 20px;margin-bottom:36px;text-align:center;transition:border-color .3s}
+.ruin-rate-label{font-family:var(--font-sans);font-size:13px;letter-spacing:5px;margin-bottom:10px;text-transform:uppercase;font-weight:900}
+.ruin-rate-number{font-family:var(--font-serif);font-size:clamp(56px,16vw,88px);font-weight:900;line-height:1.1;letter-spacing:.02em}
+.ruin-rate-unit{font-size:14px;color:var(--white-off);letter-spacing:.1em;margin-top:4px}
+.ruin-rate-sub{font-size:12px;color:var(--gray-ui);margin-top:12px;line-height:1.8}
+.ruin-color-red .ruin-rate-number{color:#FF0000;text-shadow:0 0 20px rgba(255,0,0,.6),0 0 60px rgba(255,0,0,.3),0 4px 8px rgba(0,0,0,.8)}
+.ruin-color-red .ruin-rate-label{color:#FF0000}
+.ruin-color-red{border-color:#FF0000}
+.ruin-color-yellow .ruin-rate-number{color:#FFFF00;text-shadow:0 0 20px rgba(255,255,0,.6),0 0 60px rgba(255,255,0,.3),0 4px 8px rgba(0,0,0,.8)}
+.ruin-color-yellow .ruin-rate-label{color:#FFFF00}
+.ruin-color-yellow{border-color:#FFFF00}
+.ruin-color-blue .ruin-rate-number{color:#B0E0E6;text-shadow:0 0 20px rgba(176,224,230,.5),0 0 60px rgba(176,224,230,.2),0 4px 8px rgba(0,0,0,.8)}
+.ruin-color-blue .ruin-rate-label{color:#B0E0E6}
+.ruin-color-blue{border-color:#B0E0E6}
+
+@keyframes shake{0%,100%{transform:translateX(0)}10%,30%,50%,70%,90%{transform:translateX(-3px)}20%,40%,60%,80%{transform:translateX(3px)}}
+.ruin-shake .ruin-rate-number{animation:shake .6s ease-in-out infinite}
+.ruin-shake{box-shadow:0 0 32px rgba(255,0,0,.3)}
+
+/* ③ JUN MESSAGE */
+.result-message{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--red);padding:32px 24px;text-align:left;margin-bottom:36px}
+.result-message p{font-size:clamp(15px,3.8vw,16px);line-height:2.2;margin-bottom:18px;letter-spacing:.03em;color:var(--white)}
+.result-message p:last-child{margin-bottom:0}
+.result-message strong{color:var(--white);font-weight:900}
+
+/* ④ RESCUE CLOSING — 最重要 */
+.rescue-closing{background:var(--surface);border:2px solid var(--red);padding:40px 24px;text-align:left;margin-bottom:36px;position:relative}
+.rescue-closing::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--red);box-shadow:0 0 16px rgba(255,0,0,.5)}
+.rescue-closing p{font-size:clamp(15px,3.8vw,17px);line-height:2.4;letter-spacing:.04em;color:var(--white);font-weight:700;margin-bottom:16px}
+.rescue-closing p:last-child{margin-bottom:0}
+.rescue-closing .rescue-highlight{color:var(--white);font-size:clamp(16px,4.2vw,19px);display:block;margin:20px 0}
+
+/* Crisis */
+.crisis-box{background:var(--red-deep);border:2px solid var(--red);padding:24px 20px;margin-bottom:28px;text-align:center;position:relative}
+.crisis-box::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)' opacity='0.06'/%3E%3C/svg%3E");pointer-events:none}
+.crisis-box h3{font-size:16px;font-weight:900;color:var(--white);margin-bottom:12px;letter-spacing:.06em;position:relative}
+.crisis-box p{font-size:13px;color:var(--white-off);line-height:2;margin-bottom:6px;position:relative}
+.crisis-box a{color:var(--white);font-weight:900;text-decoration:underline}
+
+/* CTA */
+.cta-box{background:var(--surface);border:2px solid #06c755;padding:32px 20px;text-align:center;margin-bottom:28px}
+.cta-box h3{font-size:clamp(16px,4.2vw,18px);font-weight:900;color:var(--white);margin-bottom:12px;letter-spacing:.06em}
+.cta-box p{font-size:13px;color:var(--white-off);margin-bottom:24px;line-height:2}
+.btn-line{display:block;width:100%;background:#06c755;color:white;font-weight:900;font-size:16px;padding:18px 20px;border-radius:0;text-decoration:none;font-family:var(--font-sans);letter-spacing:.1em;border:none;cursor:pointer;transition:opacity .2s;-webkit-tap-highlight-color:transparent}
+.btn-line:active{opacity:.85}
+
+/* ⑤ DEBT — 小さめ淡々と */
+.debt-section{margin-bottom:28px;text-align:center}
+.debt-label{font-family:var(--font-sans);font-size:12px;color:var(--gray-ui);letter-spacing:4px;margin-bottom:8px;text-transform:uppercase}
+.debt-amount{font-family:var(--font-serif);font-size:clamp(36px,10vw,56px);font-weight:900;color:var(--white-off);line-height:1.1;margin-bottom:4px;letter-spacing:.03em;
+  text-shadow:0 0 12px rgba(255,255,255,.2),0 4px 8px rgba(0,0,0,.8)}
+.debt-unit{font-size:14px;color:var(--gray-ui);letter-spacing:.12em;margin-bottom:8px}
+
+/* ⑥ ACCORDION — 折りたたみ */
+.accordion{margin-bottom:28px}
+.accordion-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;padding:18px 20px;background:var(--surface);border:1px solid var(--border);color:var(--white-off);font-size:14px;font-weight:700;font-family:var(--font-serif);letter-spacing:.06em;cursor:pointer;transition:all .2s;-webkit-tap-highlight-color:transparent}
+.accordion-toggle:hover{border-color:var(--red)}
+.accordion-toggle .arrow{font-size:12px;transition:transform .3s;color:var(--gray-ui)}
+.accordion-toggle.open .arrow{transform:rotate(180deg)}
+.accordion-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.accordion-body.open{max-height:2000px}
+.accordion-inner{padding:0}
+
+.breakdown{background:var(--surface);border:1px solid var(--border);border-top:none;padding:24px 20px;text-align:left}
+.breakdown-title{font-family:var(--font-sans);font-size:11px;letter-spacing:4px;color:var(--red);margin-bottom:20px;font-weight:900;text-transform:uppercase}
+.breakdown-row{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid #1a1a1a;font-size:14px}
+.breakdown-row:last-child{border-bottom:none}
+.breakdown-row .label{color:var(--white-off)}
+.breakdown-row .value{font-weight:900;color:var(--white);letter-spacing:.04em;font-family:var(--font-serif)}
+.breakdown-row.total{margin-top:4px;padding-top:16px;border-top:2px solid var(--red-deep)}
+.breakdown-row.total .label{color:var(--white);font-weight:900}
+.breakdown-row.total .value{color:var(--red);font-size:20px;text-shadow:0 0 12px rgba(255,0,0,.3)}
+
+.future-box{background:var(--surface);border:1px solid var(--border);padding:24px 20px;text-align:left}
+.future-box-title{font-size:clamp(14px,3.6vw,16px);font-weight:900;color:var(--red);margin-bottom:18px;letter-spacing:.06em}
+.future-item{display:flex;justify-content:space-between;padding:8px 0;font-size:13px;color:var(--white-off)}
+.future-item .fval{color:var(--red);font-weight:900;font-family:var(--font-serif)}
+
+/* ===== SHARE ===== */
+.share-section{text-align:center;margin-bottom:36px}
+.share-section p{font-family:var(--font-sans);font-size:11px;color:var(--gray-ui);margin-bottom:14px;letter-spacing:4px;text-transform:uppercase}
+.btn-x{display:inline-flex;align-items:center;gap:10px;background:transparent;border:1px solid var(--border);color:var(--white-off);padding:14px 28px;border-radius:0;font-size:14px;font-weight:700;font-family:var(--font-serif);letter-spacing:.06em;cursor:pointer;transition:all .2s;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.btn-x:hover{border-color:var(--white);color:var(--white)}
+.btn-x svg{width:16px;height:16px;fill:currentColor}
+
+/* ===== SCREENSHOT CARD ===== */
+#screenshot-card{background:var(--black);border:2px solid var(--red-deep);padding:44px 28px;margin:28px auto;max-width:460px;text-align:center;position:relative}
+#screenshot-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--red);box-shadow:0 0 16px rgba(255,0,0,.5)}
+.ss-title{font-family:var(--font-sans);font-size:11px;color:var(--white-off);letter-spacing:5px;margin-bottom:16px;text-transform:uppercase}
+.ss-amount{font-family:var(--font-serif);font-size:52px;font-weight:900;color:var(--red);margin-bottom:4px;text-shadow:0 0 16px rgba(255,0,0,.5),0 4px 8px rgba(0,0,0,.8)}
+.ss-unit{font-size:13px;color:var(--white-off);margin-bottom:8px;letter-spacing:.1em}
+.ss-ruin{font-family:var(--font-serif);font-size:28px;font-weight:900;color:var(--red);margin-bottom:16px;text-shadow:0 0 12px rgba(255,0,0,.4)}
+.ss-rank{display:inline-block;padding:6px 24px;font-family:var(--font-sans);font-size:11px;letter-spacing:3px;font-weight:900;margin-bottom:20px}
+.ss-footer{font-family:var(--font-sans);font-size:10px;color:var(--gray-ui);letter-spacing:4px;text-transform:uppercase}
+
+/* ===== RETRY ===== */
+.btn-outline-full{display:block;width:100%;padding:18px 20px;font-size:15px;font-weight:700;font-family:var(--font-serif);letter-spacing:.1em;background:transparent;color:var(--white-off);border:1px solid var(--border);border-radius:0;cursor:pointer;transition:all .2s;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.btn-outline-full:active{border-color:var(--white);color:var(--white)}
+
+/* ===== RANK BADGE (for screenshot card) ===== */
+.rank-cut{background:var(--red);color:var(--white);box-shadow:0 0 24px rgba(255,0,0,.4)}
+.rank-watch{background:transparent;color:#FFD700;border:2px solid #FFD700}
+.rank-hold{background:transparent;color:var(--white-off);border:2px solid var(--border)}
+
+/* ===== FOOTER ===== */
+.site-footer{background:var(--surface);border-top:1px solid var(--border);padding:28px 20px;text-align:center;margin-top:20px}
+.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-bottom:16px}
+.footer-links a{font-family:var(--font-sans);font-size:11px;color:var(--gray-ui);text-decoration:none;letter-spacing:1px;transition:color .2s}
+.footer-links a:hover{color:var(--white)}
+.footer-copy{font-family:var(--font-sans);font-size:10px;color:#444;letter-spacing:1px}
+
+/* ===== MODAL ===== */
+.modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.85);z-index:10000;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.active{display:flex}
+.modal-content{background:var(--surface);border:1px solid var(--border);max-width:560px;width:100%;max-height:80vh;overflow-y:auto;padding:32px 24px;position:relative;-webkit-overflow-scrolling:touch}
+.modal-content h2{font-size:18px;font-weight:900;color:var(--white);margin-bottom:20px;letter-spacing:.08em}
+.modal-content p,.modal-content li{font-size:13px;color:var(--white-off);line-height:2;margin-bottom:10px}
+.modal-content ul{padding-left:20px;margin-bottom:16px}
+.modal-close{position:absolute;top:16px;right:16px;background:none;border:none;color:var(--white);font-size:28px;cursor:pointer;font-family:var(--font-sans);line-height:1;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+
+/* ===== MOBILE FIRST ===== */
+@media(max-width:480px){
+  .container{padding:10px}
+  .hero{padding:36px 8px 32px}
+  .question-card{padding:22px 16px}
+  .breakdown{padding:20px 16px}
+  .modal-content{padding:24px 16px}
+  .result-message{padding:24px 18px}
+  .rescue-closing{padding:28px 18px}
+}
+@media(max-width:360px){
+  .container{padding:8px}
+  .hero{padding:28px 6px 24px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== BLACKOUT ===== -->
+<div class="blackout-overlay" id="blackout">
+  <div class="blackout-message">
+    ここまで逃げずに答えた自分を、<br>一回だけ思いっきり褒めたれ。<br><br>
+    認めることは、負けやない。<br>新しい人生の始まりや。
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ===== LEGAL DISCLAIMER ===== -->
+  <div class="disclaimer-bar">
+    <strong>【重要】</strong>本診断はエンターテインメント目的であり、<strong>医療行為・心理療法・カウンセリングの代替ではありません。</strong>制作者は心理士・カウンセラー等の国家資格を保有しておりません。深刻なお悩みは専門家にご相談ください。
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="heroSection">
+    <div class="hero-badge">JUN'S INTERROGATION ROOM</div>
+    <h1>恋愛撤退判断診断</h1>
+    <div class="hero-author">PRODUCED BY JUN</div>
+    <p class="hero-sub">
+      「まだ好き」は理由にならない。<br>
+      あなたが失った時間と金と未来を、<br>数字にして突きつける。
+    </p>
+    <div class="hero-quote">
+      「長年この仕事をしてきてわかったことがある。<br>人は"愛してる"と"執着してる"の区別がつかなくなった時、一番危ない」
+    </div>
+
+    <div class="profile-card">
+      <h3>ABOUT JUN</h3>
+      <p>大学にて心理学を専攻。</p>
+      <p>銀座にて高級ラウンジを経営。</p>
+      <p>延べ1,000人以上の恋愛相談を受けてきた。</p>
+      <p class="caution">※ 本診断の制作者は公認心理師・臨床心理士・医師等の国家資格を保有しておりません。本コンテンツは医療・心理療法の代替となるものではなく、診断結果は参考情報としてご利用ください。</p>
+    </div>
+
+    <div class="btn-start-wrap">
+      <button class="btn-start" onclick="startDiagnosis()">診断を開始する</button>
+    </div>
+    <div class="no-return-notice">※すべて直感で答えなはれや。後戻りはできんよ。</div>
+  </section>
+
+  <!-- ===== STEP 1: 基本データ ===== -->
+  <section class="section" id="step1">
+    <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+    <div class="step-indicator">STEP 1 / 3 ― 基本データ入力</div>
+    <div class="form-group"><label class="form-label">あなたの年齢</label><div class="input-unit"><input type="number" class="form-input" id="age" placeholder="28" min="18" max="80" inputmode="numeric"><span>歳</span></div></div>
+    <div class="form-group"><label class="form-label">彼に費やした年月</label><div class="input-unit"><input type="number" class="form-input" id="years" placeholder="3" min="0" max="50" step="0.5" inputmode="decimal"><span>年</span></div></div>
+    <div class="form-group"><label class="form-label">これまでに彼のために使った概算金額</label><p class="form-hint">プレゼント、旅行、デート代、引越し費用など全て含めて</p><div class="input-unit"><input type="number" class="form-input" id="money" placeholder="150" min="0" inputmode="numeric"><span>万円</span></div></div>
+    <div class="form-group"><label class="form-label">週に彼のことで泣く回数</label><div class="input-unit"><input type="number" class="form-input" id="cryCount" placeholder="2" min="0" max="50" inputmode="numeric"><span>回 / 週</span></div></div>
+    <div class="form-group"><label class="form-label">あなたの年収（概算）</label><p class="form-hint">時給換算に使用します。未入力の場合は300万円で計算</p><div class="input-unit"><input type="number" class="form-input" id="income" placeholder="350" min="0" inputmode="numeric"><span>万円</span></div></div>
+    <div class="nav-buttons"><button class="nav-btn nav-next" onclick="goToStep(2)">次へ進む</button></div>
+  </section>
+
+  <!-- ===== STEP 2: Q1-Q5 ===== -->
+  <section class="section" id="step2">
+    <div class="progress-bar"><div class="progress-fill" style="width:25%"></div></div>
+    <div class="step-indicator">STEP 2 / 3 ― 心理査定【前半】</div>
+
+    <div class="question-card" id="q1">
+      <div class="question-number">QUESTION 01</div>
+      <div class="question-text">今この瞬間、誰にも選ばれていない自分を、お前は何の価値で生かしてんの？<br>3秒で即答できへんやろ？</div>
+      <div class="option-group">
+        <button class="option-btn" onclick="sel('q1',0,this)">認める</button>
+        <button class="option-btn" onclick="sel('q1',1,this)">認めたくない</button>
+      </div>
+    </div>
+
+    <div class="question-card" id="q2">
+      <div class="question-number">QUESTION 02</div>
+      <div class="question-text">お相手に感謝したことあんの？<br>連絡が来ないだけで壊れるんやったら、それはお前自身が空っぽな証拠ちゃうんか？</div>
+      <div class="option-group">
+        <button class="option-btn" onclick="sel('q2',0,this)">認める</button>
+        <button class="option-btn" onclick="sel('q2',1,this)">認めたくない</button>
+      </div>
+    </div>
+
+    <div class="question-card" id="q3">
+      <div class="question-number">QUESTION 03</div>
+      <div class="question-text">もし今日このまま一生ひとりやったら、お前は"私"として残れる要素、何があるんや？<br>3秒で即答できへんやろ？</div>
+      <div class="option-group">
+        <button class="option-btn" onclick="sel('q3',0,this)">認める</button>
+        <button class="option-btn" onclick="sel('q3',1,this)">認めたくない</button>
+      </div>
+    </div>
+
+    <div class="question-card" id="q4">
+      <div class="question-number">QUESTION 04</div>
+      <div class="question-text">「愛されたい」って言葉、実は自分で自分を見捨ててる言い訳やって気づいてるか？</div>
+      <div class="option-group">
+        <button class="option-btn" onclick="sel('q4',0,this)">認める</button>
+        <button class="option-btn" onclick="sel('q4',1,this)">認めたくない</button>
+      </div>
+    </div>
+
+    <div class="question-card" id="q5">
+      <div class="question-number">QUESTION 05</div>
+      <div class="question-text">相手が消えた瞬間に存在理由ごと消えるなら、お前は人間やなくて「待ち受け画面」や。<br>そこ、気づいてるか？</div>
+      <div class="option-group">
+        <button class="option-btn" onclick="sel('q5',0,this)">認める</button>
+        <button class="option-btn" onclick="sel('q5',1,this)">認めたくない</button>
+      </div>
+    </div>
+
+    <div class="nav-buttons"><button class="nav-btn nav-next" id="step2next" onclick="goToStep(3)" disabled>次へ進む</button></div>
+  </section>
+
+  <!-- ===== STEP 3: Q6-Q10 ===== -->
+  <section class="section" id="step3">
+    <div class="progress-bar"><div class="progress-fill" style="width:55%"></div></div>
+    <div class="step-indicator">STEP 3 / 3 ― 心理査定【後半】</div>
+
+    <div class="question-card" id="q6">
+      <div class="question-number">QUESTION 06</div>
+      <div class="question-text">その不安、寂しさ、執着、全部なくなったら、お前の中に何が残る？<br>──何も残らんのとちゃうか？</div>
+      <div class="option-group">
+        <button class="option-btn" onclick="sel('q6',0,this)">認める</button>
+        <button class="option-btn" onclick="sel('q6',1,this)">認めたくない</button>
+      </div>
+    </div>
+
+    <div class="question-card" id="q7">
+      <div class="question-number">QUESTION 07</div>
+      <div class="question-text">「幸せになりたい」って言いながら、ほんまは幸せになる資格がないって自分で決めてへんか？</div>
+      <div class="option-group">
+        <button class="option-btn" onclick="sel('q7',0,this)">認める</button>
+        <button class="option-btn" onclick="sel('q7',1,this)">認めたくない</button>
+      </div>
+    </div>
+
+    <div class="question-card" id="q8">
+      <div class="question-number">QUESTION 08</div>
+      <div class="question-text">選ばれへん自分を見るくらいなら、曖昧な関係にしがみつく。<br>それ、生きてるって言えるか？</div>
+      <div class="option-group">
+        <button class="option-btn" onclick="sel('q8',0,this)">認める</button>
+        <button class="option-btn" onclick="sel('q8',1,this)">認めたくない</button>
+      </div>
+    </div>
+
+    <div class="question-card" id="q9">
+      <div class="question-number">QUESTION 09</div>
+      <div class="question-text">このまま3ヶ月、6ヶ月、1年、誰からも必要とされんかったら、お前はその現実すべて受け入れて生きていけるんか？<br>そんな覚悟ないやろ？</div>
+      <div class="option-group">
+        <button class="option-btn" onclick="sel('q9',0,this)">認める</button>
+        <button class="option-btn" onclick="sel('q9',1,this)">認めたくない</button>
+      </div>
+    </div>
+
+    <div class="question-card" id="q10">
+      <div class="question-number">FINAL QUESTION</div>
+      <div class="question-text">今のお前は「人」として生きてるんか、それとも誰かの人生の"都合のいい物語"を演じてるだけか？</div>
+      <div class="option-group">
+        <button class="option-btn" onclick="sel('q10',0,this)">認める</button>
+        <button class="option-btn" onclick="sel('q10',1,this)">認めたくない</button>
+      </div>
+    </div>
+
+    <div class="nav-buttons"><button class="nav-btn nav-next" id="step3next" onclick="triggerBlackout()" disabled>診断結果を見る</button></div>
+  </section>
+
+  <!-- ===== RESULT ===== -->
+  <section class="section" id="result">
+    <div class="result-container">
+
+      <!-- ① 判定ワード（特大・振動） -->
+      <div class="judgment-word-box">
+        <div class="judgment-word" id="judgment-word"></div>
+        <div class="judgment-sub" id="judgment-sub"></div>
+      </div>
+
+      <!-- ② 人生破滅率（巨大・警告色） -->
+      <div class="ruin-rate-box" id="ruin-box">
+        <div class="ruin-rate-label">人生破滅率</div>
+        <div class="ruin-rate-number" id="ruin-rate">0%</div>
+        <div class="ruin-rate-unit">LIFE DESTRUCTION INDEX</div>
+        <div class="ruin-rate-sub" id="ruin-sub"></div>
+      </div>
+
+      <!-- ③ JUNからの直言 -->
+      <div class="result-message" id="result-message"></div>
+
+      <!-- ④ 救済のクロージング（最重要） -->
+      <div class="rescue-closing" id="rescue-closing">
+        <p>……どないや？なに落ち込んでんの？</p>
+        <p>でもな、こんだけエグい結果が出たっちゅうことは、<br>お前さんにはまだまだとんでもない<span class="rescue-highlight">『エネルギーとパワー』</span>が残っとる証拠や。</p>
+        <p>そのとんでもない『エネルギーとパワー』を、相手に寄せるんやなくて、ドブに捨てるんやなくて、自分に使いなはれ。</p>
+        <p>そしたら、お前さんの人生なんて<br>ビックリするぐらい一瞬でひっくり返るわ。</p>
+        <p>……まぁな、相手のこと、今ここで考えたら正直怖いわな。でもまぁしゃあないやん、ここまで来たらな。。。</p>
+        <p>もし、なんかどないしても足が震えて動かれへんねやったら、<br>ひとりで泣いてんと、オレのところへおいで。</p>
+        <p class="rescue-highlight">この泥沼から抜け出すための『命綱』作って、<br>オレが引っ張り上げたるから。</p>
+      </div>
+
+      <!-- Crisis (hidden default) -->
+      <div class="crisis-box" id="crisis-box" style="display:none">
+        <h3>あんたが壊れる前に、ここに電話しろ。</h3>
+        <p>いのちの電話：<a href="tel:0570783556">0570-783-556</a></p>
+        <p>よりそいホットライン：<a href="tel:0120279338">0120-279-338</a>（24時間無料）</p>
+        <p>こころの健康相談統一ダイヤル：<a href="tel:0570064556">0570-064-556</a></p>
+        <p style="font-size:11px;color:rgba(255,255,255,.7);margin-top:12px">俺に出来るのはここまでだ。でもな、プロに頼ることは「負け」じゃねえ。「生き延びる知恵」だ。</p>
+      </div>
+
+      <!-- LINE CTA -->
+      <div class="cta-box">
+        <h3>JUNに直接相談する</h3>
+        <p>この診断結果を持って、LINEで相談できます。<br>匿名OK。お前の「未回収の人生」、一緒に取り戻そう。</p>
+        <button class="btn-line" onclick="alert('LINE連携は現在準備中です')">LINEでJUNに相談する</button>
+      </div>
+
+      <!-- ⑤ 恋愛負債額（小さめ・淡々と） -->
+      <div class="debt-section">
+        <div class="debt-label">あなたの恋愛負債額</div>
+        <div class="debt-amount" id="result-total">0</div>
+        <div class="debt-unit">万円相当</div>
+      </div>
+
+      <!-- ⑥ 詳細（折りたたみ） -->
+      <div class="accordion">
+        <button class="accordion-toggle" id="acc-toggle" onclick="toggleAccordion()">
+          <span>内訳と将来予測を見る</span>
+          <span class="arrow">▼</span>
+        </button>
+        <div class="accordion-body" id="acc-body">
+          <div class="accordion-inner">
+            <div class="breakdown">
+              <div class="breakdown-title">COST BREAKDOWN ― 内訳</div>
+              <div class="breakdown-row"><span class="label">時間的損失（時給換算）</span><span class="value" id="bd-time">0万円</span></div>
+              <div class="breakdown-row"><span class="label">実支出（金銭）</span><span class="value" id="bd-money">0万円</span></div>
+              <div class="breakdown-row"><span class="label">精神的ストレス損失</span><span class="value" id="bd-stress">0万円</span></div>
+              <div class="breakdown-row total"><span class="label">埋没費用 合計</span><span class="value" id="bd-total">0万円</span></div>
+            </div>
+
+            <div class="future-box">
+              <div class="future-box-title">このまま3年続けた場合の追加損失</div>
+              <div class="future-item"><span>追加時間損失</span><span class="fval" id="fu-time">0万円</span></div>
+              <div class="future-item"><span>追加金銭損失</span><span class="fval" id="fu-money">0万円</span></div>
+              <div class="future-item"><span>精神的ストレス蓄積</span><span class="fval" id="fu-stress">0万円</span></div>
+              <div class="future-item"><span>機会損失（キャリア・出会い・出産等）</span><span class="fval" id="fu-opportunity">0万円</span></div>
+              <div class="future-item" style="border-top:2px solid var(--red-deep);padding-top:14px;margin-top:10px">
+                <span style="color:var(--red);font-weight:900;letter-spacing:.06em">3年後の総損失額</span>
+                <span class="fval" id="fu-total" style="font-size:18px;text-shadow:0 0 8px rgba(255,0,0,.3)">0万円</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="screenshot-card">
+        <div class="ss-title">恋愛撤退判断診断</div>
+        <div class="ss-amount" id="ss-amount">0</div>
+        <div class="ss-unit">万円相当の埋没費用</div>
+        <div class="ss-ruin" id="ss-ruin">破滅率 0%</div>
+        <div class="ss-rank" id="ss-rank"></div>
+        <div class="ss-footer">JUN'S INTERROGATION ROOM</div>
+      </div>
+
+      <div class="share-section">
+        <p>SHARE YOUR RESULT</p>
+        <a class="btn-x" id="share-x" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          Xでシェアする
+        </a>
+      </div>
+
+      <div style="padding-bottom:20px"><button class="btn-outline-full" onclick="location.reload()">もう一度診断する</button></div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="#" onclick="openModal('modal-terms');return false">利用規約</a>
+      <a href="#" onclick="openModal('modal-privacy');return false">プライバシーポリシー</a>
+      <a href="#" onclick="openModal('modal-about');return false">ABOUT</a>
+      <a href="#" onclick="openModal('modal-crisis');return false">相談窓口一覧</a>
+    </div>
+    <div class="footer-copy">&copy; 2025 JUN'S INTERROGATION ROOM. ALL RIGHTS RESERVED.</div>
+  </footer>
+
+</div>
+
+<!-- ===== MODALS ===== -->
+<div class="modal-overlay" id="modal-terms"><div class="modal-content"><button class="modal-close" onclick="closeModals()">&times;</button>
+<h2>利用規約</h2>
+<p>本診断サービス（以下「本サービス」）は、恋愛に関する自己分析を目的としたエンターテインメントコンテンツです。以下の条件にご同意の上ご利用ください。</p>
+<ul>
+<li>本サービスは医療行為、心理療法、カウンセリング、法的助言のいずれにも該当しません。</li>
+<li>診断結果は統計的・科学的根拠に基づくものではなく、あくまで参考情報です。</li>
+<li>本サービスの利用により生じたいかなる損害（精神的苦痛、経済的損失、人間関係の変化等を含むがこれに限らない）について、制作者は一切の責任を負いません。</li>
+<li>利用者は自己の判断と責任において本サービスを利用するものとします。</li>
+<li>本診断結果に基づいて行った行動の結果について、制作者は一切の責任を負いません。</li>
+<li>深刻な精神的苦痛を感じている方は、速やかに医療機関または公認の相談窓口にご連絡ください。</li>
+</ul>
+</div></div>
+
+<div class="modal-overlay" id="modal-privacy"><div class="modal-content"><button class="modal-close" onclick="closeModals()">&times;</button>
+<h2>プライバシーポリシー</h2>
+<ul>
+<li>本サービスは、ユーザーが入力した情報（年齢、年数、金額等）を外部サーバーに送信しません。</li>
+<li>全ての計算処理はユーザーのブラウザ上（クライアントサイド）で完結します。</li>
+<li>Cookie、ローカルストレージ等にユーザーの個人情報を保存しません。</li>
+<li>第三者への情報提供は一切行いません。</li>
+<li>アクセス解析ツールを導入する場合は、本ポリシーを更新の上、事前に告知します。</li>
+</ul>
+</div></div>
+
+<div class="modal-overlay" id="modal-about"><div class="modal-content"><button class="modal-close" onclick="closeModals()">&times;</button>
+<h2>ABOUT ― JUNの取調室</h2>
+<p><strong>制作者：JUN</strong></p>
+<p>大学にて心理学を専攻。</p>
+<p>銀座にて高級ラウンジを経営。</p>
+<p>延べ1,000人以上の恋愛相談を受けてきた。</p>
+<p style="color:var(--gray-ui);font-size:12px;margin-top:16px">※ 公認心理師・臨床心理士・医師等の国家資格は保有しておりません。本コンテンツは医療・心理療法の代替ではありません。</p>
+</div></div>
+
+<div class="modal-overlay" id="modal-crisis"><div class="modal-content"><button class="modal-close" onclick="closeModals()">&times;</button>
+<h2>相談窓口一覧</h2>
+<p>つらい気持ちを抱えている方へ。一人で抱え込まず、以下の窓口にご相談ください。</p>
+<ul>
+<li><strong>いのちの電話</strong>：0570-783-556（毎日16時〜21時、毎月10日は8時〜翌8時）</li>
+<li><strong>よりそいホットライン</strong>：0120-279-338（24時間対応・通話無料）</li>
+<li><strong>こころの健康相談統一ダイヤル</strong>：0570-064-556</li>
+<li><strong>チャイルドライン</strong>（18歳以下）：0120-99-7777</li>
+<li><strong>DV相談ナビ</strong>：0570-0-55210</li>
+<li><strong>DV相談プラス</strong>：0120-279-889（24時間対応）</li>
+</ul>
+<p style="color:var(--gray-ui);font-size:12px;margin-top:12px">専門家に頼ることは、弱さではありません。</p>
+</div></div>
+
+<script>
+const answers={};
+let answeredCount=0;
+
+function startDiagnosis(){
+  document.getElementById('heroSection').style.display='none';
+  document.getElementById('step1').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goToStep(s){
+  if(s===2){
+    const a=document.getElementById('age').value,y=document.getElementById('years').value,
+          m=document.getElementById('money').value,c=document.getElementById('cryCount').value;
+    if(!a||!y||!m||!c){alert('全ての項目を入力してください');return}
+  }
+  document.querySelectorAll('.section').forEach(el=>el.classList.remove('active'));
+  document.getElementById('step'+s).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function sel(qid,val,el){
+  const card=document.getElementById(qid);
+  card.querySelectorAll('.option-btn').forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');
+  card.classList.add('answered');
+  if(answers[qid]===undefined) answeredCount++;
+  answers[qid]=val;
+
+  if(['q1','q2','q3','q4','q5'].every(q=>answers[q]!==undefined))
+    document.getElementById('step2next').disabled=false;
+  if(['q6','q7','q8','q9','q10'].every(q=>answers[q]!==undefined))
+    document.getElementById('step3next').disabled=false;
+}
+
+function triggerBlackout(){
+  if(answers['q10']===undefined){alert('最後の設問に回答してください');return}
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  const bo=document.getElementById('blackout');
+  bo.classList.add('active');
+  setTimeout(function(){
+    bo.classList.remove('active');
+    setTimeout(function(){showResult()},800);
+  },5000);
+}
+
+function calc(){
+  const age=parseFloat(document.getElementById('age').value)||28;
+  const years=parseFloat(document.getElementById('years').value)||1;
+  const moneySpent=parseFloat(document.getElementById('money').value)||0;
+  const cryPerWeek=parseFloat(document.getElementById('cryCount').value)||0;
+  const income=parseFloat(document.getElementById('income').value)||300;
+
+  const hourlyRate=income/2080;
+  const timeCost=Math.round(years*365*3*hourlyRate);
+  const stressCost=Math.round(cryPerWeek*52*years*0.5);
+  const totalSunkCost=timeCost+moneySpent+stressCost;
+
+  const admitCount=Object.values(answers).filter(v=>v===0).length;
+  const psychRatio=admitCount/10;
+
+  let ruinRate=0;
+  ruinRate+=psychRatio*50;
+  ruinRate+=Math.min(years/10,1)*15;
+  ruinRate+=Math.min(cryPerWeek/7,1)*20;
+  ruinRate+=Math.min(totalSunkCost/2000,1)*15;
+  ruinRate=Math.min(Math.round(ruinRate),99);
+
+  const futureYears=3;
+  const futureTimeCost=Math.round(futureYears*365*3*hourlyRate);
+  const futureMoneyPerYear=years>0?moneySpent/years:moneySpent;
+  const futureMoneyCost=Math.round(futureMoneyPerYear*futureYears);
+  const futureStressCost=Math.round(cryPerWeek*52*futureYears*0.5*(1+psychRatio));
+
+  let opportunityCost=0;
+  opportunityCost+=Math.round(income*0.15*futureYears);
+  if(age>=28) opportunityCost+=Math.round(Math.min((age+futureYears-28)*0.1,1)*200);
+  opportunityCost+=Math.round(futureYears*30);
+
+  const futureTotalLoss=totalSunkCost+futureTimeCost+futureMoneyCost+futureStressCost+opportunityCost;
+
+  let rank,rankClass,rankLabel,judgmentWord,judgmentWordClass,judgmentSubClass;
+  if(ruinRate>=80){
+    rank='cut';rankClass='rank-cut';rankLabel='即時撤退';
+    judgmentWord='即時撤退';judgmentWordClass='judgment-cut';judgmentSubClass='judgment-sub-cut';
+  }
+  else if(ruinRate>=40){
+    rank='watch';rankClass='rank-watch';rankLabel='警告';
+    judgmentWord='警告';judgmentWordClass='judgment-watch';judgmentSubClass='judgment-sub-watch';
+  }
+  else{
+    rank='hold';rankClass='rank-hold';rankLabel='要注意';
+    judgmentWord='要注意';judgmentWordClass='judgment-hold';judgmentSubClass='judgment-sub-hold';
+  }
+
+  return{age,years,moneySpent,cryPerWeek,income,timeCost,stressCost,totalSunkCost,psychRatio,admitCount,ruinRate,futureTimeCost,futureMoneyCost,futureStressCost,opportunityCost,futureTotalLoss,rank,rankClass,rankLabel,judgmentWord,judgmentWordClass,judgmentSubClass};
+}
+
+function getMessage(r){
+  const lossAmount=(r.totalSunkCost*10000).toLocaleString();
+  const futureLoss=(r.futureTotalLoss*10000).toLocaleString();
+  const destructionRate=r.ruinRate;
+
+  if(r.ruinRate>=80){
+    return `<p>……あのなぁお前な、自分でもうわかってるんやろ？</p>
+<p>そんなもん、その恋はもう『恋』とちゃうよ。ただのクソ意地やん。<br>『ここまで来たんやから』『あの時の彼に戻ってくれるはず』──<br>これって相手からしたら一番クソだるい、けど、いつでもデキるただの【都合のええ女】や。</p>
+<p>お前、ホンマに気ぃ付いてるか！？<br>${lossAmount}円相当を、お前はもうすでに失くしとるんや。<br>その金は返ってけえへん。時間も戻らん。そらそうよ。そんなもん当たり前やん。<br>ええ夢見さしてもろてたんよ。そやけどな、ここから先の${futureLoss}円はまだ守れる。</p>
+<p>人生破滅率${destructionRate}%──この数字、よぉ見て考えや。<br>お前の人生、これ以上その男の『保険』にするな。<br>執着を愛やと思い込む自分を、今日、今すぐここで終わりにしなはれ。</p>`;
+  }
+
+  if(r.ruinRate>=40){
+    return `<p>……あのなぁ自分、ホンマのこと言うたるわ。</p>
+<p>今の自分はヤバいけど『イエローカード』や。まだ赤いアレは出てない、即退場やないけどな。</p>
+<p>でもな、このままお前の本心から目を背けて、自分をだまして、ごまかし続けてると、「はっ！」と気づいた時はもう引き返されへん泥沼にアタマから突っ込みまくりや。もう二度と抜けられへん。</p>
+<p>金にしたら ${futureLoss} 円も溶かしてもうてる。</p>
+<p>今のお前にいちばん必要なんは『好き』や『嫌い』やとか違うて『今の相手とこのまま一緒におってこの相手からナンボのリターンがあるかどうか』や。所詮この世の中すべて金や。金で助かる命もあるんや。</p>
+<p>その今の相手の価値はナンボや？好いた惚れたは抜きにして冷徹にそいつを値踏みできる根性、今のお前にあるか？</p>
+<p>それとな、週に ${r.cryPerWeek} 回も泣くんが、お前の人生にとってプラスなんかマイナスなんか。そんなもん、お前自身が一番わかってんのとちゃうか。</p>
+<p>期限は3ヶ月や。3ヶ月の間にその今の相手の価値はナンボや？って見抜け！<br>お前が出したその価値でそいつとの未来は見えるんか？<br>自分、マジでウソつくなや。命がけでしっかり見極めなはれ。</p>`;
+  }
+
+  return `<p>……ふぅーん、あっそ。自分、まだギリギリ踏みとどまっとんな。</p>
+<p>人生破滅率は ${destructionRate} ％か…まだ致命傷とちゃうけどな。</p>
+<p>まぁその ${lossAmount} 円を『授業料』で済ませられるのは今のうちや。</p>
+<p>恋に狂うのもマタ開くのも好きにしたらええ。それはそれや。<br>けどな、お前の人生のハンドルまで相手に握らせたらあかんよ、そんなもん。そらそうよ。握るのは相手の急所だけでええんや。</p>
+<p>お前っておれの知ってる限りもっと賢いええ女やったんとちゃうの？<br>もうちょっとしっかり足もと見据えて落ち着いたらどないやねん？</p>
+<p>ほんでもっと自分磨いてこんなモンに頼らんでもええ女になりなはれ。知らんけど。</p>`;
+}
+
+function showResult(){
+  const r=calc();
+
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('result').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+
+  // ① 判定ワード（全レベルで振動）
+  const jw=document.getElementById('judgment-word');
+  jw.textContent=r.judgmentWord;
+  jw.className='judgment-word '+r.judgmentWordClass+' judgment-shake';
+
+  const js=document.getElementById('judgment-sub');
+  js.textContent=r.rankLabel;
+  js.className='judgment-sub '+r.judgmentSubClass;
+
+  // ② 破滅率（全レベルで振動＋判定色）
+  const ruinBox=document.getElementById('ruin-box');
+  ruinBox.classList.add('ruin-shake');
+  if(r.ruinRate>=80){
+    ruinBox.classList.add('ruin-color-red');
+  } else if(r.ruinRate>=40){
+    ruinBox.classList.add('ruin-color-yellow');
+  } else {
+    ruinBox.classList.add('ruin-color-blue');
+  }
+  animateNum('ruin-rate',r.ruinRate,2000,'%');
+  document.getElementById('ruin-sub').textContent=
+    r.ruinRate>=80?'——危険水域を超えています。即座に行動を。':
+    r.ruinRate>=40?'——黄色信号。このまま放置すれば悪化します。':
+    '——まだ取り返せる範囲です。油断は禁物。';
+
+  if(r.ruinRate>=80) document.getElementById('crisis-box').style.display='block';
+
+  // ③ JUNメッセージ
+  document.getElementById('result-message').innerHTML=getMessage(r);
+
+  // ⑤ 負債額（小さめ）
+  animateNum('result-total',r.totalSunkCost,2500);
+
+  // ⑥ 詳細
+  document.getElementById('bd-time').textContent=r.timeCost.toLocaleString()+'万円';
+  document.getElementById('bd-money').textContent=r.moneySpent.toLocaleString()+'万円';
+  document.getElementById('bd-stress').textContent=r.stressCost.toLocaleString()+'万円';
+  document.getElementById('bd-total').textContent=r.totalSunkCost.toLocaleString()+'万円';
+
+  document.getElementById('fu-time').textContent=r.futureTimeCost.toLocaleString()+'万円';
+  document.getElementById('fu-money').textContent=r.futureMoneyCost.toLocaleString()+'万円';
+  document.getElementById('fu-stress').textContent=r.futureStressCost.toLocaleString()+'万円';
+  document.getElementById('fu-opportunity').textContent=r.opportunityCost.toLocaleString()+'万円';
+  document.getElementById('fu-total').textContent=r.futureTotalLoss.toLocaleString()+'万円';
+
+  // Screenshot card
+  document.getElementById('ss-amount').textContent=r.totalSunkCost.toLocaleString();
+  document.getElementById('ss-ruin').textContent='破滅率 '+r.ruinRate+'%';
+  const ssR=document.getElementById('ss-rank');
+  ssR.className='ss-rank '+r.rankClass;ssR.textContent=r.rankLabel;
+
+  const txt=`私の恋愛負債額は${r.totalSunkCost.toLocaleString()}万円相当、人生破滅率${r.ruinRate}%でした。\n判定：${r.rankLabel}\n\n#恋愛損切りシミュレーター #JUNの取調室`;
+  document.getElementById('share-x').href=`https://x.com/intent/tweet?text=${encodeURIComponent(txt)}`;
+}
+
+function animateNum(id,target,dur,suffix){
+  const el=document.getElementById(id);
+  const st=performance.now();
+  suffix=suffix||'';
+  (function upd(now){
+    const p=Math.min((now-st)/dur,1);
+    const e=p===1?1:1-Math.pow(2,-10*p);
+    el.textContent=Math.round(target*e).toLocaleString()+suffix;
+    if(p<1)requestAnimationFrame(upd);
+  })(st);
+}
+
+function toggleAccordion(){
+  var toggle=document.getElementById('acc-toggle');
+  var body=document.getElementById('acc-body');
+  toggle.classList.toggle('open');
+  body.classList.toggle('open');
+}
+
+function openModal(id){document.getElementById(id).classList.add('active')}
+function closeModals(){document.querySelectorAll('.modal-overlay').forEach(m=>m.classList.remove('active'))}
+document.querySelectorAll('.modal-overlay').forEach(m=>{
+  m.addEventListener('click',e=>{if(e.target===m)closeModals()});
+});
+</script>
+
+</body>
+</html>
