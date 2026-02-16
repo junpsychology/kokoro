@@ -276,7 +276,6 @@ body::after{content:'';position:fixed;top:0;left:0;right:0;bottom:0;
 </head>
 <body>
 
-<!-- ===== BLACKOUT ===== -->
 <div class="blackout-overlay" id="blackout">
   <div class="blackout-message">
     ここまで逃げずに答えた自分を、<br>一回だけ思いっきり褒めたれ。<br><br>
@@ -286,12 +285,10 @@ body::after{content:'';position:fixed;top:0;left:0;right:0;bottom:0;
 
 <div class="container">
 
-  <!-- ===== LEGAL DISCLAIMER ===== -->
   <div class="disclaimer-bar">
     <strong>【重要】</strong>本診断はエンターテインメント目的であり、<strong>医療行為・心理療法・カウンセリングの代替ではありません。</strong>制作者は心理士・カウンセラー等の国家資格を保有しておりません。深刻なお悩みは専門家にご相談ください。
   </div>
 
-  <!-- ===== HERO ===== -->
   <section class="hero" id="heroSection">
     <div class="hero-badge">JUN'S INTERROGATION ROOM</div>
     <h1>恋愛撤退判断診断</h1>
@@ -318,7 +315,6 @@ body::after{content:'';position:fixed;top:0;left:0;right:0;bottom:0;
     <div class="no-return-notice">※すべて直感で答えなはれや。後戻りはできんよ。</div>
   </section>
 
-  <!-- ===== STEP 1: 基本データ ===== -->
   <section class="section" id="step1">
     <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
     <div class="step-indicator">STEP 1 / 3 ― 基本データ入力</div>
@@ -330,7 +326,6 @@ body::after{content:'';position:fixed;top:0;left:0;right:0;bottom:0;
     <div class="nav-buttons"><button class="nav-btn nav-next" onclick="goToStep(2)">次へ進む</button></div>
   </section>
 
-  <!-- ===== STEP 2: Q1-Q5 ===== -->
   <section class="section" id="step2">
     <div class="progress-bar"><div class="progress-fill" style="width:25%"></div></div>
     <div class="step-indicator">STEP 2 / 3 ― 心理査定【前半】</div>
@@ -383,7 +378,6 @@ body::after{content:'';position:fixed;top:0;left:0;right:0;bottom:0;
     <div class="nav-buttons"><button class="nav-btn nav-next" id="step2next" onclick="goToStep(3)" disabled>次へ進む</button></div>
   </section>
 
-  <!-- ===== STEP 3: Q6-Q10 ===== -->
   <section class="section" id="step3">
     <div class="progress-bar"><div class="progress-fill" style="width:55%"></div></div>
     <div class="step-indicator">STEP 3 / 3 ― 心理査定【後半】</div>
@@ -436,17 +430,14 @@ body::after{content:'';position:fixed;top:0;left:0;right:0;bottom:0;
     <div class="nav-buttons"><button class="nav-btn nav-next" id="step3next" onclick="triggerBlackout()" disabled>診断結果を見る</button></div>
   </section>
 
-  <!-- ===== RESULT ===== -->
   <section class="section" id="result">
     <div class="result-container">
 
-      <!-- ① 判定ワード（特大・振動） -->
       <div class="judgment-word-box">
         <div class="judgment-word" id="judgment-word"></div>
         <div class="judgment-sub" id="judgment-sub"></div>
       </div>
 
-      <!-- ② 人生破滅率（巨大・警告色） -->
       <div class="ruin-rate-box" id="ruin-box">
         <div class="ruin-rate-label">人生破滅率</div>
         <div class="ruin-rate-number" id="ruin-rate">0%</div>
@@ -454,10 +445,8 @@ body::after{content:'';position:fixed;top:0;left:0;right:0;bottom:0;
         <div class="ruin-rate-sub" id="ruin-sub"></div>
       </div>
 
-      <!-- ③ JUNからの直言 -->
       <div class="result-message" id="result-message"></div>
 
-      <!-- ④ 救済のクロージング（最重要） -->
       <div class="rescue-closing" id="rescue-closing">
         <p>……どないや？なに落ち込んでんの？</p>
         <p>でもな、こんだけエグい結果が出たっちゅうことは、<br>お前さんにはまだまだとんでもない<span class="rescue-highlight">『エネルギーとパワー』</span>が残っとる証拠や。</p>
@@ -468,7 +457,6 @@ body::after{content:'';position:fixed;top:0;left:0;right:0;bottom:0;
         <p class="rescue-highlight">この泥沼から抜け出すための『命綱』作って、<br>オレが引っ張り上げたるから。</p>
       </div>
 
-      <!-- Crisis (hidden default) -->
       <div class="crisis-box" id="crisis-box" style="display:none">
         <h3>あんたが壊れる前に、ここに電話しろ。</h3>
         <p>いのちの電話：<a href="tel:0570783556">0570-783-556</a></p>
@@ -477,21 +465,18 @@ body::after{content:'';position:fixed;top:0;left:0;right:0;bottom:0;
         <p style="font-size:11px;color:rgba(255,255,255,.7);margin-top:12px">俺に出来るのはここまでだ。でもな、プロに頼ることは「負け」じゃねえ。「生き延びる知恵」だ。</p>
       </div>
 
-      <!-- LINE CTA -->
       <div class="cta-box">
         <h3>JUNに直接相談する</h3>
         <p>この診断結果を持って、LINEで相談できます。<br>匿名OK。お前の「未回収の人生」、一緒に取り戻そう。</p>
-        <button class="btn-line" onclick="alert('LINE連携は現在準備中です')">LINEでJUNに相談する</button>
+        <button class="btn-line" onclick="window.location.href='https://lin.ee/BcnP3xJ'">LINEでJUNに相談する</button>
       </div>
 
-      <!-- ⑤ 恋愛負債額（小さめ・淡々と） -->
       <div class="debt-section">
         <div class="debt-label">あなたの恋愛負債額</div>
         <div class="debt-amount" id="result-total">0</div>
         <div class="debt-unit">万円相当</div>
       </div>
 
-      <!-- ⑥ 詳細（折りたたみ） -->
       <div class="accordion">
         <button class="accordion-toggle" id="acc-toggle" onclick="toggleAccordion()">
           <span>内訳と将来予測を見る</span>
@@ -543,7 +528,6 @@ body::after{content:'';position:fixed;top:0;left:0;right:0;bottom:0;
     </div>
   </section>
 
-  <!-- ===== FOOTER ===== -->
   <footer class="site-footer">
     <div class="footer-links">
       <a href="#" onclick="openModal('modal-terms');return false">利用規約</a>
@@ -556,7 +540,6 @@ body::after{content:'';position:fixed;top:0;left:0;right:0;bottom:0;
 
 </div>
 
-<!-- ===== MODALS ===== -->
 <div class="modal-overlay" id="modal-terms"><div class="modal-content"><button class="modal-close" onclick="closeModals()">&times;</button>
 <h2>利用規約</h2>
 <p>本診断サービス（以下「本サービス」）は、恋愛に関する自己分析を目的としたエンターテインメントコンテンツです。以下の条件にご同意の上ご利用ください。</p>
@@ -728,7 +711,7 @@ function getMessage(r){
   return `<p>……ふぅーん、あっそ。自分、まだギリギリ踏みとどまっとんな。</p>
 <p>人生破滅率は ${destructionRate} ％か…まだ致命傷とちゃうけどな。</p>
 <p>まぁその ${lossAmount} 円を『授業料』で済ませられるのは今のうちや。</p>
-<p>恋に狂うのもマタ開くのも好きにしたらええ。それはそれや。<br>けどな、お前の人生のハンドルまで相手に握らせたらあかんよ、そんなもん。そらそうよ。握るのは相手の急所だけでええんや。</p>
+<p>恋に狂うのもマタ開くのも好きにしたらええ。それはそれや。<br>けどな、お前の人生のハンドルまで相手に握らせたらあかんよ、そんなもん. そらそうよ. 握るのは相手の急所だけでええんや。</p>
 <p>お前っておれの知ってる限りもっと賢いええ女やったんとちゃうの？<br>もうちょっとしっかり足もと見据えて落ち着いたらどないやねん？</p>
 <p>ほんでもっと自分磨いてこんなモンに頼らんでもええ女になりなはれ。知らんけど。</p>`;
 }
@@ -740,7 +723,6 @@ function showResult(){
   document.getElementById('result').classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
 
-  // ① 判定ワード（全レベルで振動）
   const jw=document.getElementById('judgment-word');
   jw.textContent=r.judgmentWord;
   jw.className='judgment-word '+r.judgmentWordClass+' judgment-shake';
@@ -749,7 +731,6 @@ function showResult(){
   js.textContent=r.rankLabel;
   js.className='judgment-sub '+r.judgmentSubClass;
 
-  // ② 破滅率（全レベルで振動＋判定色）
   const ruinBox=document.getElementById('ruin-box');
   ruinBox.classList.add('ruin-shake');
   if(r.ruinRate>=80){
@@ -767,13 +748,10 @@ function showResult(){
 
   if(r.ruinRate>=80) document.getElementById('crisis-box').style.display='block';
 
-  // ③ JUNメッセージ
   document.getElementById('result-message').innerHTML=getMessage(r);
 
-  // ⑤ 負債額（小さめ）
   animateNum('result-total',r.totalSunkCost,2500);
 
-  // ⑥ 詳細
   document.getElementById('bd-time').textContent=r.timeCost.toLocaleString()+'万円';
   document.getElementById('bd-money').textContent=r.moneySpent.toLocaleString()+'万円';
   document.getElementById('bd-stress').textContent=r.stressCost.toLocaleString()+'万円';
@@ -785,7 +763,6 @@ function showResult(){
   document.getElementById('fu-opportunity').textContent=r.opportunityCost.toLocaleString()+'万円';
   document.getElementById('fu-total').textContent=r.futureTotalLoss.toLocaleString()+'万円';
 
-  // Screenshot card
   document.getElementById('ss-amount').textContent=r.totalSunkCost.toLocaleString();
   document.getElementById('ss-ruin').textContent='破滅率 '+r.ruinRate+'%';
   const ssR=document.getElementById('ss-rank');
